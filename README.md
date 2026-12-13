@@ -15,7 +15,4 @@ Bu proje, 8 farklı donanım özelliğinin (Güç, Wi-Fi, Bluetooth, Kamera, Mik
 ## Kurulum ve Çalıştırma
 - **Gereken Python Sürümü:** `Python 3.13.3` (ekstra harici kütüphane gerektirmez)
 
-1. Depoyu bilgisayarınıza klonlayın:
-   ```bash
-   git clone [https://github.com/kullaniciadi/BLM101_OgrenciNo_AdSoyad.git](https://github.com/kullaniciadi/BLM101_OgrenciNo_AdSoyad.git)
-   cd BLM101_OgrenciNo_AdSoyad
+
