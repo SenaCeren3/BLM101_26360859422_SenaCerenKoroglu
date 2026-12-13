@@ -9,10 +9,10 @@ cihazlar = {
     5: "GPS",
     6: "Hoparlör",
     7: "Ekran"
-}
+}  # cihazların isimlerini ve bitlerini tutan sözlük
 
 
-def cihaz_durumu_gorme():
+def cihaz_durumu_gorme():  # cihazların durumlarını gösteren fonksiyon
     print("\n"+"-"*10+"Durum Kontrol Paneli"+"-"*10)
 
     print(" "*8+"8 bitlik durum:", format(durum, '08b'))
@@ -34,7 +34,7 @@ def cihaz_durumu_gorme():
 cihaz_durumu_gorme()
 
 
-while True:
+while True:  # uygulamadan çıkış yapılana kadar devam edicek olan döngü
 
     print("\n"+"-"*16+"İŞLEMLER"+"-"*16)
     print("1-Cihaz durumlarını göster")
@@ -43,13 +43,21 @@ while True:
     print("4-Bir cihazın durumunu tersine çevir")
     print("5-Çıkış")
 
-    islem = int(input("\nİşlem Seçiniz: "))
+    try:
+        islem = int(input("\nİşlem Seçiniz: "))
+    except ValueError:
+        print("Hata: Lütfen 1 ile 5 arasında bir sayı giriniz.")
+        continue
 
     if islem == 1:
         cihaz_durumu_gorme()
 
-    elif islem == 2:
-        bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Açmak istediğiniz cihazi seçiniz: ")))
+    elif islem == 2:  # Bir cihazı açmak için yapılan işlemler
+        try:
+            bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Açmak istediğiniz cihazi seçiniz: ")))
+        except ValueError:
+            print("Hata: Lütfen geçerli bir cihaz numarası giriniz.")
+            continue
 
         if bit in cihazlar:
             durum = durum | (1 << bit)
@@ -59,8 +67,12 @@ while True:
         else:
             print("Geçersiz cihaz numarası")
 
-    elif islem == 3:
-        bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Kapatmak istediğiniz cihazi seçiniz: ")))
+    elif islem == 3:  # Bir cihazı kapatmak için yapılan işlemler
+        try:
+            bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Kapatmak istediğiniz cihazi seçiniz: ")))
+        except ValueError:
+            print("Hata: Lütfen geçerli bir cihaz numarası giriniz.")
+            continue
 
         if bit in cihazlar:
             durum = durum & ~(1 << bit)
@@ -70,8 +82,12 @@ while True:
         else:
             print("Geçersiz cihaz numarası")
 
-    elif islem == 4:
-        bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Durumunu değiştirmek istediğiniz cihazi seçiniz: ")))
+    elif islem == 4:  # Bir cihazın durumunu tersine çevirmek için yapılan işlemler
+        try:
+            bit = int(input(("Cihazlar : \n 0-Güç \n 1-Wi-Fi \n 2-Bluetooth \n 3-Kamera \n 4-Mikrofon \n 5-GPS \n 6-Hoparlör \n 7-Ekran \n Durumunu değiştirmek istediğiniz cihazi seçiniz: ")))
+        except ValueError:
+            print("Hata: Lütfen geçerli bir cihaz numarası giriniz.")
+            continue
 
         if bit in cihazlar:
             durum = durum ^ (1 << bit)
@@ -79,7 +95,7 @@ while True:
             cihaz_durumu_gorme()
         else:
             print("Geçersiz cihaz numarası")
-    elif islem == 5:
+    elif islem == 5:  # uygulamadan çıkma işlemi
         print("Çıkış yapılıyor...")
         break
 
